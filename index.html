@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="cs" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CCNA 3 v7.0 (ENSA) — Exam Trainer</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand" id="brand-home" role="button" tabindex="0" title="Zpět na úvodní nastavení">
+          <div class="brand-badge">CCNA 3</div>
+          <div class="brand-text">
+            <span class="brand-title">ENSA Final Exam Trainer</span>
+            <span class="brand-sub">v7.0 • Enterprise Networking, Security &amp; Automation</span>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <div id="quiz-hud-pills" class="hud-pills hidden">
+            <span id="hud-mode-badge" class="pill pill-mode"></span>
+            <span id="hud-progress-pill" class="pill pill-neutral"></span>
+            <span id="hud-timer-pill" class="pill pill-timer" aria-live="polite"></span>
+          </div>
+          <button id="theme-toggle-btn" class="btn-icon" type="button" title="Přepnout světlý / tmavý režim" aria-label="Přepnout motiv">
+            <span id="theme-icon">☀️</span>
+          </button>
+        </div>
+      </div>
+      <div id="quiz-progress-bar-wrap" class="progress-track hidden">
+        <div id="quiz-progress-bar" class="progress-fill" style="width: 0%"></div>
+      </div>
+    </header>
+
+    <!-- SCREEN 1: SETUP -->
+    <main id="setup-screen" class="container setup-container">
+      <section class="hero-card">
+        <div class="hero-copy">
+          <div class="eyebrow">Cisco NetAcad • Kompletní banka <span id="bank-total-count">215</span> otázek</div>
+          <h1>Trénink na CCNA 3 Final Exam</h1>
+          <p>Procvičte si kompletní sadu otázek včetně topologií, výpisů z routerů (CLI) a interaktivních párovacích úloh (Drag &amp; Drop).</p>
+        </div>
+        <div id="history-stats" class="hero-stats hidden"></div>
+      </section>
+
+      <!-- Mode Cards -->
+      <section class="setup-section">
+        <h2 class="section-label">1. Vyberte režim testu</h2>
+        <div class="mode-grid">
+          <button type="button" class="mode-card selected" data-mode="timed" id="mode-card-timed">
+            <div class="mode-card-header">
+              <span class="mode-icon">⏱️</span>
+              <span class="mode-tag tag-timed">60:00 limit</span>
+            </div>
+            <h3>Časovaný test (60 minut)</h3>
+            <p>Ostrá simulace zkoušky s odpočtem 60 minut. Odpovědi i vysvětlení se zobrazí až po odevzdání nebo vypršení času.</p>
+          </button>
+
+          <button type="button" class="mode-card" data-mode="practice" id="mode-card-practice">
+            <div class="mode-card-header">
+              <span class="mode-icon">♾️</span>
+              <span class="mode-tag tag-practice">Nekonečná doba</span>
+            </div>
+            <h3>Čistý Practice mód</h3>
+            <p>Žádný časový limit. Okamžitá kontrola každé odpovědi, zobrazení vysvětlení (Topic) a možnost v klidu studovat.</p>
+          </button>
+        </div>
+      </section>
+
+      <!-- Question Count & Filters -->
+      <section class="setup-grid">
+        <div class="panel">
+          <h2 class="section-label">2. Počet otázek</h2>
+          <div class="preset-row" id="count-presets">
+            <button type="button" class="preset-btn" data-count="15">15</button>
+            <button type="button" class="preset-btn" data-count="30">30</button>
+            <button type="button" class="preset-btn active" data-count="60">60 <small>(zkouška)</small></button>
+            <button type="button" class="preset-btn" data-count="100">100</button>
+            <button type="button" class="preset-btn" data-count="all" id="preset-all-btn">Vše (<span id="preset-all-num">215</span>)</button>
+          </div>
+
+          <div class="slider-row">
+            <input type="range" id="question-count-range" min="1" max="215" value="60" aria-label="Posuvník počtu otázek">
+            <div class="number-input-wrap">
+              <input type="number" id="question-count-input" min="1" max="215" value="60" aria-label="Počet otázek">
+              <span>otázek</span>
+            </div>
+          </div>
+          <p class="helper-text" id="filtered-availability-note"></p>
+        </div>
+
+        <div class="panel">
+          <h2 class="section-label">3. Filtr a možnosti</h2>
+
+          <div class="filter-pills" id="type-filter-pills">
+            <button type="button" class="filter-pill active" data-filter="all">Všechny</button>
+            <button type="button" class="filter-pill" data-filter="images">Obrázkové</button>
+            <button type="button" class="filter-pill" data-filter="matching">Párovací (D&amp;D)</button>
+            <button type="button" class="filter-pill" data-filter="multiple">Více odpovědí</button>
+            <button type="button" class="filter-pill hidden" data-filter="wrong" id="filter-wrong-pill">Chybné (<span id="wrong-count-badge">0</span>)</button>
+          </div>
+
+          <div class="select-row">
+            <label for="category-select">Téma / okruh:</label>
+            <select id="category-select">
+              <option value="all">Všechny okruhy</option>
+            </select>
+          </div>
+
+          <div class="toggles-list">
+            <label class="toggle-item">
+              <input type="checkbox" id="opt-shuffle-questions" checked>
+              <span>Zamíchat pořadí otázek</span>
+            </label>
+            <label class="toggle-item">
+              <input type="checkbox" id="opt-shuffle-options" checked>
+              <span>Zamíchat pořadí možností a pojmů</span>
+            </label>
+            <label class="toggle-item" id="practice-autoexplain-row">
+              <input type="checkbox" id="opt-practice-instant" checked>
+              <span>Okamžité vysvětlení při kontrole (Practice)</span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <div class="start-bar">
+        <button type="button" class="btn btn-primary btn-lg" id="start-quiz-btn">
+          Spustit Časovaný test • 60 otázek • 60:00
+        </button>
+      </div>
+    </main>
+
+    <!-- SCREEN 2: ACTIVE QUIZ -->
+    <main id="quiz-screen" class="container quiz-layout hidden">
+      <section class="question-column">
+        <article class="question-card" id="question-card">
+          <div class="question-meta">
+            <div class="meta-left">
+              <span class="q-badge" id="q-number-badge">Otázka 1 / 60</span>
+              <span class="q-source-id" id="q-source-badge">#1</span>
+              <span class="q-topic-pill" id="q-topic-badge"></span>
+            </div>
+            <div class="meta-right">
+              <span class="q-type-pill" id="q-type-badge"></span>
+              <button type="button" class="btn-flag" id="flag-btn" title="Označit otázku k pozdější revizi">
+                <span class="flag-icon">⚑</span> <span id="flag-btn-label">Označit</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Ordered question prompt, CLI code blocks, and exhibit images -->
+          <div class="question-body" id="question-segments"></div>
+
+          <!-- Options OR Interactive Matching Area -->
+          <div class="answer-area" id="answer-area"></div>
+
+          <!-- Practice mode check bar -->
+          <div class="practice-bar hidden" id="practice-action-bar">
+            <div class="practice-actions-left">
+              <button type="button" class="btn btn-secondary" id="check-answer-btn">Zkontrolovat odpověď</button>
+              <button type="button" class="btn btn-ghost" id="reveal-answer-btn">Ukázat řešení</button>
+              <button type="button" class="btn btn-ghost hidden" id="reset-question-btn">Zkusit znovu</button>
+            </div>
+            <div class="practice-status" id="practice-status-badge"></div>
+          </div>
+
+          <!-- Explanation / Solution Reveal Box -->
+          <div class="explanation-box hidden" id="explanation-box">
+            <div class="explanation-header">
+              <strong>Vysvětlení</strong>
+              <span id="explanation-topic-tag" class="explanation-topic"></span>
+            </div>
+            <div id="explanation-content" class="explanation-content"></div>
+            <div id="explanation-images" class="explanation-images"></div>
+          </div>
+
+          <footer class="question-footer">
+            <button type="button" class="btn btn-ghost" id="prev-btn">← Předchozí</button>
+            <div class="footer-center-hint">
+              <button type="button" class="btn btn-ghost mobile-nav-toggle" id="mobile-nav-toggle">Přehled otázek</button>
+              <span class="kbd-hint">Tip: šipky ← / → přepínají otázky</span>
+            </div>
+            <button type="button" class="btn btn-primary" id="next-btn">Další →</button>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Navigator Sidebar -->
+      <aside class="navigator-panel" id="navigator-panel">
+        <div class="nav-header">
+          <h3>Přehled testu</h3>
+          <button type="button" class="btn-icon mobile-nav-close hidden" id="mobile-nav-close" aria-label="Zavřít přehled">✕</button>
+        </div>
+
+        <div class="nav-stats" id="nav-stats">
+          <div><strong id="stat-answered">0</strong><span>Zodpovězeno</span></div>
+          <div><strong id="stat-flagged">0</strong><span>Označeno</span></div>
+          <div><strong id="stat-remaining">0</strong><span>Zbývá</span></div>
+        </div>
+
+        <div class="nav-grid" id="nav-grid"></div>
+
+        <div class="nav-legend">
+          <span><i class="dot dot-current"></i>Aktuální</span>
+          <span><i class="dot dot-answered"></i>Vyplněno</span>
+          <span><i class="dot dot-flagged"></i>Označeno</span>
+          <span class="practice-only-legend"><i class="dot dot-correct"></i>Správně</span>
+          <span class="practice-only-legend"><i class="dot dot-wrong"></i>Chybně</span>
+        </div>
+
+        <button type="button" class="btn btn-danger-outline btn-full" id="finish-quiz-btn">
+          Odevzdat a vyhodnotit
+        </button>
+      </aside>
+    </main>
+
+    <!-- SCREEN 3: RESULTS & REVIEW -->
+    <main id="results-screen" class="container results-container hidden">
+      <section class="results-hero" id="results-hero">
+        <div class="score-ring-wrap">
+          <div class="score-ring" id="score-ring">
+            <span class="score-pct" id="res-pct">0%</span>
+            <span class="score-sub" id="res-fraction">0 / 0</span>
+          </div>
+        </div>
+        <div class="results-summary">
+          <div class="result-status-pill" id="res-status-pill"></div>
+          <h1 id="res-headline">Výsledek testu</h1>
+          <p id="res-subtitle"></p>
+          <div class="res-metrics">
+            <div class="metric"><strong id="res-correct">0</strong><span>Správně</span></div>
+            <div class="metric"><strong id="res-wrong">0</strong><span>Chybně</span></div>
+            <div class="metric"><strong id="res-unanswered">0</strong><span>Nezodpovězeno</span></div>
+            <div class="metric"><strong id="res-time">00:00</strong><span>Čas</span></div>
+          </div>
+          <div class="res-actions">
+            <button type="button" class="btn btn-primary hidden" id="retry-wrong-btn">Procvičit chybné otázky</button>
+            <button type="button" class="btn btn-secondary" id="retake-same-btn">Zopakovat stejnou sadu</button>
+            <button type="button" class="btn btn-ghost" id="back-to-setup-btn">Nový test / Nastavení</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel breakdown-panel">
+        <h2 class="section-label">Úspěšnost podle okruhů</h2>
+        <div id="category-breakdown" class="breakdown-list"></div>
+      </section>
+
+      <section class="review-section">
+        <div class="review-header">
+          <h2>Detailní kontrola odpovědí</h2>
+          <div class="filter-pills" id="review-filter-pills">
+            <button type="button" class="filter-pill active" data-rfilter="all">Všechny</button>
+            <button type="button" class="filter-pill" data-rfilter="wrong">Chybné a prázdné</button>
+            <button type="button" class="filter-pill" data-rfilter="correct">Správné</button>
+            <button type="button" class="filter-pill" data-rfilter="flagged">Označené</button>
+          </div>
+        </div>
+        <div id="review-list" class="review-list"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Confirm Submit Modal -->
+  <div id="confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+    <div class="modal-card">
+      <h3 id="confirm-modal-title">Odevzdat a vyhodnotit test?</h3>
+      <p id="confirm-modal-body"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="confirm-cancel-btn">Pokračovat v testu</button>
+        <button type="button" class="btn btn-primary" id="confirm-submit-btn">Vyhodnotit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Image Zoom Lightbox Modal -->
+  <div id="lightbox-modal" class="modal-backdrop lightbox-backdrop hidden" role="dialog" aria-modal="true" aria-label="Zvětšený obrázek">
+    <button type="button" class="lightbox-close" id="lightbox-close-btn" aria-label="Zavřít zvětšení">✕</button>
+    <div class="lightbox-frame">
+      <img id="lightbox-img" src="" alt="Zvětšený diagram zadání">
+    </div>
+  </div>
+
+  <script src="data/questions.js"></script>
+  <script src="js/quiz-engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
